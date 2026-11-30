@@ -1,0 +1,68 @@
+{
+  "_not": "Bu dosya odeme sayfasinin tek veri kaynagidir. Tek IBAN (sadece EUR) olarak guncellenmistir. IBAN Bank Alliance tarafindan dogrulanmistir. verified true olarak isaretlenmistir.",
+  "verified": true,
+  "verification_status": "verified_by_bank",
+  "verification_note": {
+    "tr": "IBAN Bank Alliance tarafindan dogrulanmistir. Mod-97 kontrol hanesi gecerli (kalan 1). SWIFT/BIC: ALJSUAUK (resmi site alb.ua). Guvenle odeme yapabilirsiniz.",
+    "en": "IBAN verified by Bank Alliance. Mod-97 check digit is valid (remainder 1). SWIFT/BIC: ALJSUAUK (official site alb.ua). Safe to send payment.",
+    "uk": "IBAN підтверджено Bank Alliance. Контрольна сума IBAN (mod-97) дійсний (остача 1). SWIFT/BIC: ALJSUAUK (офіційний сайт alb.ua). Можна безпечно оплачувати."
+  },
+  "iban_mod97_valid": true,
+  "iban_mod97_remainder": 1,
+  "source": "bank_internet_banking_verified_26.11.2026",
+  "organization": {
+    "legal_name": "НЕЗАЛЕЖНА ГРОМАДСЬКА ОРГАНІЗАЦІЯ «УКРАЇНСЬКИЙ ЕКОЛОГІЧНИЙ ФОНД СПРИЯННЯ ЮНЕСКО»",
+    "short_name": "УЕФС ЮНЕСКО",
+    "short_name_en": "Ukrainian Ecological Fund for UNESCO Promotion",
+    "edrpou": "36421677",
+    "country": "UA",
+    "address": {
+      "street": "вул. Острівська, корп. 2",
+      "city": "Кропивницький",
+      "postal_code": "25006",
+      "country": "Ukrayna / Ukraine / Україна"
+    }
+  },
+  "bank": {
+    "name": "АТ «БАНК АЛЬЯНС»",
+    "name_en": "JSC BANK ALLIANCE",
+    "mfo": "300119",
+    "edrpou": "14360506",
+    "license": "NBU lisansı №97 (17.11.2011)",
+    "address": "Sichovykh Striltsiv St. 50, Kyiv 04053, Ukraine",
+    "swift": "ALJSUAUK",
+    "swift_note": "Resmi sayt alb.ua'dan dogrulanmistir."
+  },
+  "accounts": [
+    {
+      "currency": "EUR",
+      "label": { "tr": "EUR — Euro", "en": "EUR — Euro", "uk": "EUR — євро" },
+      "iban": "UA773001190000260091540756001",
+      "verified": true,
+      "iban_mod97_valid": true,
+      "source_note": "Bank Alliance tarafindan dogrulanmis IBAN (sadece EUR)"
+    }
+  ],
+  "beneficiary": {
+    "tr": "УЕФС ЮНЕСКО (НГО «Український екологічний фонд сприяння ЮНЕСКО»), ЄДРПОУ 36421677 — STK TUZEL ADI",
+    "en": "UEFS UNESCO (NGO \"Ukrainian Ecological Fund for UNESCO Promotion\"), EDRPOU 36421677 — LEGAL ENTITY",
+    "uk": "УЕФС ЮНЕСКО (НГО «Український екологічний фонд сприяння ЮНЕСКО»), ЄДРПОУ 36421677 — ПРАВОВА ОСОБА"
+  },
+  "purpose": {
+    "tr": "Bağış — UEFS UNESCO — ЄДРПОУ 36421677",
+    "en": "Donation — UEFS UNESCO — EDRPOU 36421677",
+    "uk": "Пожертву — УЕФС ЮНЕСКО — ЄДРПОУ 36421677"
+  },
+  "amount_presets": [50, 100, 250, 500],
+  "amount_preset_currency": "EUR",
+  "qr": {
+    "source": "PAY_API_BASE veya ?api= query parametri ile yapilandirilir (backend uretir).",
+    "offline_note": "Backend QR uretemedigi surece bu bolum sessizce gizlenir."
+  },
+  "contact": {
+    "email": "info@alb.ua",
+    "phone": "+38 044 244 66 76",
+    "website": "https://alb.ua",
+    "_note": "Bank Alliance resmi iletisim bilgileri."
+  }
+}

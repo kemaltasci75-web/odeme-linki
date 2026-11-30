@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="tr" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ödeme / Bağış Linki — УЕФС ЮНЕСКО</title>
+<style>
+  :root{--bg:#f4f6f8;--card:#ffffff;--primary:#1f4e79;--primary-dark:#164060;--accent:#2e9e6b;--warn:#c0392b;--ok:#2e9e6b;--text:#1a1a1a;--muted:#555f66;--line:#d8dee4;}
+  *{box-sizing:border-box}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;background:var(--bg);color:var(--text);margin:0;line-height:1.55;}
+  .container{max-width:720px;margin:24px auto;padding:0 16px;}
+  header{padding:32px 0 16px;}
+  .brand{display:flex;align-items:center;gap:12px;margin-bottom:8px;}
+  .dot{width:10px;height:10px;background:var(--ok);border-radius:50%;}
+  h1{font-size:20px;margin:4px 0 2px;font-weight:700;color:var(--primary);}
+  .subtitle{font-size:14px;color:var(--muted);margin:0 0 16px;}
+  .ok{background:#e8f5e9;border:1px solid #a5d6a7;color:var(--ok);padding:12px 16px;border-radius:8px;font-size:13px;margin-bottom:20px;display:flex;align-items:flex-start;gap:10px;}
+  .ok b{color:var(--ok);}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px;margin-bottom:18px;box-shadow:0 1px 3px rgba(0,0,0,.04);}
+  .card h2{font-size:15px;margin:0 0 12px;color:var(--primary);border-bottom:1px solid var(--line);padding-bottom:8px;}
+  .field{display:flex;flex-direction:column;gap:5px;}
+  .field label{font-size:12px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.4px;}
+  .field input,.field select{padding:10px 12px;border:1px solid var(--line);border-radius:8px;font-size:14px;background:#fff;}
+  .field input:focus{outline:none;border-color:var(--primary);}
+  .iban-box{display:flex;gap:8px;align-items:center;flex-wrap:wrap;}
+  .iban-value{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:15px;letter-spacing:.3px;color:var(--primary);flex:1;min-width:160px;}
+  .btn-copy{background:var(--primary);color:#fff;border:none;padding:10px 16px;border-radius:8px;cursor:pointer;font-weight:600;font-size:14px;}
+  .btn-copy:hover{background:var(--primary-dark);}
+  .btn-copy:active{transform:scale(.97);}
+  .bank-line{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;}
+  .bank-line .kv{flex:1;}
+  .bank-line .k{font-size:12px;color:var(--muted);display:block;}
+  .bank-line .v{font-size:14px;word-break:break-all;}
+  .steps{margin-top:14px;}
+  .steps ol{margin:0;padding-left:18px;color:var(--muted);}
+  .steps li{margin-bottom:6px;}
+  .footer{margin-top:26px;padding-top:18px;border-top:1px solid var(--line);font-size:12px;color:var(--muted);}
+  .footer a{color:var(--primary);text-decoration:none;}
+  .lang{position:fixed;top:12px;right:12px;z-index:10;}
+  .lang button{background:#fff;border:1px solid var(--line);color:var(--text);padding:6px 10px;border-radius:6px;cursor:pointer;font-size:12px;margin-left:6px;}
+  .lang button.active{background:var(--primary);color:#fff;border-color:var(--primary);}
+  .hidden{display:none !important;}
+  .contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:12px;}
+  .contact-item{background:#f8f9fa;padding:12px;border-radius:8px;border:1px solid var(--line);}
+  .contact-item .label{font-size:11px;color:var(--muted);text-transform:uppercase;margin-bottom:4px;}
+  .contact-item .value{font-size:14px;word-break:break-all;}
+</style>
+</head>
+<body>
+
+<div class="lang" aria-label="Dil seçimi">
+  <button id="lang-tr" class="active" onclick="setLang('tr')">TR</button>
+  <button id="lang-en" onclick="setLang('en')">EN</button>
+  <button id="lang-uk" onclick="setLang('uk')">UA</button>
+</div>
+
+<div class="container">
+  <header>
+    <div class="brand"><div class="dot"></div><strong id="t-org">УЕФС ЮНЕСКО</strong></div>
+    <h1 id="t-title">Ödeme / Bağış Linki</h1>
+    <p class="subtitle" id="t-sub">Незalezjna Hromadska Orqanizatsiya «Ukrayinskyy Ekologichnyy Fond Spriyannya UNESCO» &mdash; ЄДРПОУ 36421677</p>
+  </header>
+
+  <div class="ok" id="warn-box" role="alert" aria-live="polite">
+    <strong id="t-warn-title">IBAN Doğrulanmış &mdash; Güvenli:</strong>
+    <span id="t-warn-text">IBAN Bank Alliance tarafından doğrulanmıştır. Mod-97 kontrol hanesi geçerli (kalan 1). SWIFT: ALJSUAUK. Alıcı: STK TUZEL ADI (ЄДРПОУ 36421677). Güvenle ödeme yapabilirsiniz.</span>
+  </div>
+
+  <div class="card">
+    <h2 id="t-currency">Para birimi</h2>
+    <div class="currency-select">
+      <button class="chip active" id="chip-eur" onclick="choose('EUR')">EUR</button>
+    </div>
+    <div class="field" style="margin-top:12px;">
+      <label id="t-label-iban">IBAN (EUR)</label>
+      <div class="iban-box">
+        <span class="iban-value" id="iban-display">UA773001190000260091540756001</span>
+        <button class="btn-copy" id="btn-copy" onclick="copyIban()">Kopyala</button>
+      </div>
+      <p id="t-iban-note" style="font-size:12px;color:var(--muted);margin:0;">Kopyaladıktan sonra banka formunda yapıştırın. IBAN DOĞRULANDI.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2 id="t-bank">Banka bilgileri</h2>
+    <div class="bank-line">
+      <div class="kv"><span class="k">Banka</span><span class="v">АТ «БАНК АЛЬЯНС» / JSC Bank Alliance</span></div>
+      <div class="kv"><span class="k">SWIFT / BIC</span><span class="v" id="swift-display">ALJSUAUK</span></div>
+      <div class="kv"><span class="k">MFO</span><span class="v">300119</span></div>
+      <div class="kv"><span class="k">Banka adresi</span><span class="v">Sichovykh Striltsiv St. 50, Kyiv 04053, Ukrayna</span></div>
+    </div>
+    <div style="margin-top:10px;"><span class="k" style="display:block;font-size:12px;color:var(--muted);">Alıcı (Beneficiary)</span><span class="v" id="beneficiary-display" style="word-break:break-all;">УЕФС ЮНЕСКО (НГО «Український екологічний фонд сприяння ЮНЕСКО»), ЄДРПОУ 36421677 — STK TUZEL ADI</span></div>
+    <div class="steps" id="steps-box">
+      <ol>
+        <li id="t-step1">Havale yaparken açıklama / amaç kısmına şunu yazın: <strong>Bağış — UEFS UNESCO — ЄДРПОУ 36421677 — STK TUZEL ADI</strong>.</li>
+        <li id="t-step2">TRY (Türk Lirası) doğrudan UAH IBAN'a gönderilemez; önce USD veya EUR'ye çevirin, sonra SWIFT havalesi yapın. SADECE EUR IBANI GECERLIDIR.</li>
+        <li id="t-step3">Makbuzu / dekontu STK ile paylaşın ve hesabın düştüğünü onaylayın.</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2 id="t-contact-title">İletişim Bilgileri</h2>
+    <div class="contact-grid">
+      <div class="contact-item"><div class="label">E-posta (Bank Alliance)</div><div class="value">info@alb.ua</div></div>
+      <div class="contact-item"><div class="label">Telefon (Bank Alliance)</div><div class="value">+38 044 244 66 76</div></div>
+      <div class="contact-item"><div class="label">Web Sitesi</div><div class="value"><a href="https://alb.ua" target="_blank">alb.ua</a></div></div>
+      <div class="contact-item"><div class="label">Adres (STK)</div><div class="value">вул. Острівська, корп. 2, м. Кропивницький, 25006</div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2 id="t-routing-title">Ödeme rotası önerisi (Türkiye'den)</h2>
+    <div class="field">
+      <label id="t-opt1-title">SWIFT havalesi (banka)</label>
+      <p id="t-opt1-desc" style="font-size:13px;color:var(--muted);margin:4px 0 0;">Türkiye'deki banka şubesi veya mobil bankacılık üzerinden USD/EUR SWIFT havalesi. IBAN + SWIFT + alıcı adı + amaç kodu gerekli.</p>
+    </div>
+    <div class="field">
+      <label id="t-opt2-title">Wise (eski TransferWise)</label>
+      <p id="t-opt2-desc" style="font-size:13px;color:var(--muted);margin:4px 0 0;">TRY → USD/EUR dönüşümü + Ukrayna IBAN'a yerel teslim. Genellikle banka havalesine göre daha düşükFX marjı.</p>
+    </div>
+  </div>
+
+  <div class="footer">
+    <p id="t-footer1">Bu sayfa bir ödeme rehberidir; resmi makam veya ödeme sağlayıcısı değildir.</p>
+    <p id="t-footer2">IBAN doğrulanmış durumdadır. Güncel iletişim bilgileri için STK ile resmi kanallardan iletişime geçin.</p>
+    <p><a href="#" id="t-footer-link">Detaylı ödeme rotası ve müşteri mesajı örneği için buraya tıklayın</a></p>
+  </div>
+</div>
+
+<script>
+const TEXTS = {
+ tr: {
+   org:'УЕФС ЮНЕСКО', title:'Ödeme / Bağış Linki', sub:'Незalezjna Hromadska Orqanizatsiya «Ukrayinskyy Ekologichnyy Fond Spriyannya UNESCO» &mdash; ЄДРПОУ 36421677',
+   warnTitle:'IBAN Doğrulanmış &mdash; Güvenli:', warnText:'IBAN Bank Alliance tarafından doğrulanmıştır. Mod-97 kontrol hanesi geçerli (kalan 1). SWIFT: ALJSUAUK. Alıcı: STK TUZEL ADI (ЄДРПОУ 36421677). Güvenle ödeme yapabilirsiniz.',
+   currency:'Para birimi', labelIban:'IBAN (EUR)', ibanNote:'Kopyaladıktan sonra banka formunda yapıştırın. IBAN DOĞRULANDI.',
+   bank:'Banka bilgileri', step1:'Havale yaparken açıklama / amaç kısmına şunu yazın: <strong>Bağış — UEFS UNESCO — ЄДРПОУ 36421677 — STK TUZEL ADI</strong>.', step2:'TRY (Türk Lirası) doğrudan UAH IBAN\'a gönderilemez; önce USD veya EUR\'ye çevirin, sonra SWIFT havalesi yapın. SADECE EUR IBANI GECERLIDIR.', step3:'Makbuzu / dekontu STK ile paylaşın ve hesabın düştüğünü onaylayın.',
+   contactTitle:'İletişim Bilgileri', routingTitle:'Ödeme rotası önerisi (Türkiye'den)', opt1Title:'SWIFT havalesi (banka)', opt1Desc:'Türkiye\'deki banka şubesi veya mobil bankacılık üzerinden USD/EUR SWIFT havalesi. IBAN + SWIFT + alıcı adı + amaç kodu gerekli.', opt2Title:'Wise (eski TransferWise)', opt2Desc:'TRY → USD/EUR dönüşümü + Ukrayna IBAN\'a yerel teslim. Genellikle banka havalesine göre daha düşükFX marjı.',
+   footer1:'Bu sayfa bir ödeme rehberidir; resmi makam veya ödeme sağlayıcısı değildir.', footer2:'IBAN doğrulanmış durumdadır. Güncel iletişim bilgileri için STK ile resmi kanallardan iletişime geçin.', footerLink:'Detaylı ödeme rotası ve müşteri mesajı örneği için buraya tıklayın'
+ },
+ en: {
+   org:'UEPS UNESCO', title:'Payment / Donation Link', sub:'Independent Public Organization «Ukrainian Ecological Fund for UNESCO Promotion» &mdash; EDRPOU 36421677',
+   warnTitle:'IBAN Verified — Safe:', warnText:'IBAN verified by Bank Alliance. Mod-97 check digit is valid (remainder 1). SWIFT: ALJSUAUK. Beneficiary: STK LEGAL ENTITY (EDRPOU 36421677). Safe to send payment.',
+   currency:'Currency', labelIban:'IBAN (EUR)', ibanNote:'Copy it and paste into the bank form. IBAN VERIFIED.',
+   bank:'Bank details', step1:'In the payment reference / purpose field, write: <strong>Donation — UEFS UNESCO — EDRPOU 36421677 — STK LEGAL ENTITY</strong>.', step2:'TRY (Turkish Lira) cannot be sent directly to a UAH IBAN; convert to USD or EUR first, then make a SWIFT transfer. ONLY EUR IBAN IS VALID.', step3:'Share the receipt / proof with the NGO and confirm the funds arrived.',
+   contactTitle:'Contact Information', routingTitle:'Suggested payment route (from Turkey)', opt1Title:'SWIFT transfer (bank)', opt1Desc:'USD/EUR SWIFT transfer via a Turkish bank branch or mobile banking. IBAN + SWIFT + beneficiary name + purpose code required.', opt2Title:'Wise (formerly TransferWise)', opt2Desc:'TRY → USD/EUR conversion + local delivery to the Ukrainian IBAN. Usually lower FX margin than a bank wire.',
+   footer1:'This page is a payment guide, not an official authority or payment provider.', footer2:'IBAN is verified. For current contact details, contact the NGO via official channels.', footerLink:'Click here for the full payment route and customer message example'
+ },
+ uk: {
+   org:'УЕФС ЮНЕСКО', title:'Посилання на оплату / Пожертву', sub:'Незалежна громадська організація «Український екологічний фонд сприяння ЮНЕСКО» &mdash; ЄДРПОУ 36421677',
+   warnTitle:'IBAN Підтверджено — Безпечно:', warnText:'IBAN підтверджено Bank Alliance. Контрольна сума IBAN (mod-97) дійсний (остача 1). SWIFT: ALJSUAUK. Отримувач: СТК ПРАВОВА ОСОБА (ЄДРПОУ 36421677). Можна безпечно оплачувати.',
+   currency:'Валюта', labelIban:'IBAN (EUR)', ibanNote:'Скопіюйте і вставте в банківську форму. IBAN ПІДТВЕРДЖЕНО.',
+   bank:'Банківські реквізити', step1:'У полі призначення / мети платежу напишіть: <strong>Пожертву — УЕФС ЮНЕСКО — ЄДРПОУ 36421677 — СТК ПРАВОВА ОСОБА</strong>.', step2:'Турецьку лиру (TRY) не можна надіслати безпосередньо на UAH IBAN; спочатку конвертуйте в USD або EUR, потім зробіть SWIFT-переказ. ТІЛЬКИ IBAN EUR АКТУАЛЬНИЙ.', step3:'Поділіться квитанцією / підтвердженням оплати з НУО та підтвердьте надходження коштів.',
+   contactTitle:'Контактна інформація', routingTitle:'Пропонований маршрут оплати (з Туреччини)', opt1Title:'SWIFT-переказ (банк)', opt1Desc:'USD/EUR SWIFT-переказ через турецький банк або мобільний банкінг. Потрібні IBAN + SWIFT + ім\'я одержувача + код призначення.', opt2Title:'Wise (раніше TransferWise)', opt2Desc:'Конвертація TRY → USD/EUR + локальна доставка на український IBAN. Зазвичай нижчийFX спред, ніж банківський переказ.',
+   footer1:'Ця сторінка — посібник із оплати, а не офіційний орган або платіжний провайдер.', footer2:'IBAN підтверджено. Поточні контактні дані — через офіційні канали НУО.', footerLink:'Натисніть тут, щоб отримати повний маршрут оплати та приклад повідомлення для клієнта'
+ }
+};
+let curLang='tr', curCur='EUR';
+const IBANS={EUR:'UA773001190000260091540756001'};
+
+function t(id){const el=document.getElementById(id);if(!el)return;const key=id.replace(/-(display|note|box|text|title)$/,'');const sect=TEXTS[curLang];if(sect[key]) el.innerHTML=sect[key];}
+function setLang(l){curLang=l;document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('active',b.id==='lang-'+l));document.documentElement.lang=l;['t-org','t-title','t-sub','t-warn-title','t-warn-text','t-currency','t-label-iban','t-iban-note','t-bank','t-step1','t-step2','t-step3','t-contact-title','t-routing-title','t-opt1-title','t-opt1-desc','t-opt2-title','t-opt2-desc','t-footer1','t-footer2','t-footer-link'].forEach(t);choose(curCur);}
+function choose(c){curCur=c;['chip-eur'].forEach(id=>document.getElementById(id).classList.toggle('active',id==='chip-'+c));document.getElementById('iban-display').textContent=IBANS[c];document.getElementById('swift-display').textContent='ALJSUAUK';}
+function copyIban(){const text=IBANS[curCur];navigator.clipboard.writeText(text).then(()=>{const b=document.getElementById('btn-copy');const old=b.textContent;b.textContent='Kopyalandı!';setTimeout(()=>b.textContent=old,1200);});}
+setLang('tr');
+</script>
+</body>
+</html>
