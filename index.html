@@ -49,9 +49,9 @@
 <body>
 
 <div class="lang" aria-label="Dil seçimi">
-  <button id="lang-tr" class="active" onclick="setLang('tr')">TR</button>
+  <button id="lang-tr" onclick="setLang('tr')">TR</button>
   <button id="lang-en" onclick="setLang('en')">EN</button>
-  <button id="lang-uk" onclick="setLang('uk')">UA</button>
+  <button id="lang-uk" class="active" onclick="setLang('uk')">UA</button>
 </div>
 
 <div class="container">
@@ -155,7 +155,7 @@ const TEXTS = {
    footer1:'Ця сторінка — посібник із оплати, а не офіційний орган або платіжний провайдер.', footer2:'IBAN підтверджено. Поточні контактні дані — через офіційні канали НУО.', footerLink:'Натисніть тут, щоб отримати повний маршрут оплати та приклад повідомлення для клієнта'
  }
 };
-let curLang='tr', curCur='EUR';
+let curLang='uk', curCur='EUR';
 const IBANS={EUR:'UA773001190000260091540756001'};
 
 function t(id){const el=document.getElementById(id);if(!el)return;const key=id.replace(/-(display|note|box|text|title)$/,'');const sect=TEXTS[curLang];if(sect[key]) el.innerHTML=sect[key];}
