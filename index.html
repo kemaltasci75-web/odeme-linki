@@ -162,7 +162,7 @@ function t(id){const el=document.getElementById(id);if(!el)return;const key=id.r
 function setLang(l){curLang=l;document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('active',b.id==='lang-'+l));document.documentElement.lang=l;['t-org','t-title','t-sub','t-warn-title','t-warn-text','t-currency','t-label-iban','t-iban-note','t-bank','t-step1','t-step2','t-step3','t-contact-title','t-routing-title','t-opt1-title','t-opt1-desc','t-opt2-title','t-opt2-desc','t-footer1','t-footer2','t-footer-link'].forEach(t);choose(curCur);}
 function choose(c){curCur=c;['chip-eur'].forEach(id=>document.getElementById(id).classList.toggle('active',id==='chip-'+c));document.getElementById('iban-display').textContent=IBANS[c];document.getElementById('swift-display').textContent='ALJSUAUK';}
 function copyIban(){const text=IBANS[curCur];navigator.clipboard.writeText(text).then(()=>{const b=document.getElementById('btn-copy');const old=b.textContent;b.textContent='Kopyalandı!';setTimeout(()=>b.textContent=old,1200);});}
-setLang('tr');
+setLang('uk');
 </script>
 </body>
 </html>
